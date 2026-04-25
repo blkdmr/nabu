@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuration — pydocs</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<!-- ─── Header ────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-left">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+        <rect y="2"  width="18" height="2" rx="1"/>
+        <rect y="8"  width="18" height="2" rx="1"/>
+        <rect y="14" width="18" height="2" rx="1"/>
+      </svg>
+    </button>
+    <a href="index.html" class="site-logo">
+      
+      <img src="static/logo.svg" alt="pydocs" class="site-logo-img">
+      
+      
+      <span class="site-logo-text">pydocs</span>
+      
+    </a>
+  </div>
+</header>
+
+<!-- ─── Sidebar overlay (mobile) ──────────────────────────────── -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ─── Layout ────────────────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- Left nav -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav" aria-label="Site navigation">
+      <ul class="nav-list">
+        
+
+        
+          
+          
+          <li class="nav-item">
+            <a href="index.html"
+               class="nav-link">
+              Welcome to pydocs
+            </a>
+          </li>
+          
+        
+        
+          
+          
+          <li class="nav-item">
+            <a href="configuration.html"
+               class="nav-link current">
+              Configuration
+            </a>
+          </li>
+          
+        
+        
+          
+          
+          <li class="nav-item">
+            <a href="getting-started.html"
+               class="nav-link">
+              Getting Started
+            </a>
+          </li>
+          
+        
+        
+          
+          
+          <li class="nav-section">
+            <div class="nav-section-header">
+              
+              <a href="reference/index.html"
+                 class="nav-section-link">
+                Reference
+              </a>
+              
+              
+              <button class="nav-toggle-btn" aria-label="Toggle section">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+                  <path d="M1 3l4 4 4-4"/>
+                </svg>
+              </button>
+              
+            </div>
+            
+            <ul class="nav-children">
+              
+                
+          
+          <li class="nav-item">
+            <a href="reference/api.html"
+               class="nav-link">
+              API Reference
+            </a>
+          </li>
+          
+        
+              
+            </ul>
+            
+          </li>
+          
+        
+        
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Page content -->
+  <main class="content" id="content">
+    <article class="article">
+      <h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">¶</a></h1>
+<p>pydocs is designed to need zero config files. Everything is controlled by CLI flags.</p>
+<h2 id="cli-reference">CLI reference<a class="headerlink" href="#cli-reference" title="Permanent link">¶</a></h2>
+<div class="codehilite"><pre><span></span><code>python build.py [DOCS_DIR] [options]
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Argument / Flag</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DOCS_DIR</code> (positional)</td>
+<td><code>docs</code></td>
+<td>Folder containing your <code>.md</code> files</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td><code>site</code></td>
+<td>Output directory for the site</td>
+</tr>
+<tr>
+<td><code>-t</code>, <code>--title</code></td>
+<td><code>Documentation</code></td>
+<td>Site title shown in the header</td>
+</tr>
+</tbody>
+</table>
+<h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Minimal — reads docs/, writes site/</span>
+python<span class="w"> </span>build.py
+
+<span class="c1"># Custom title</span>
+python<span class="w"> </span>build.py<span class="w"> </span>-t<span class="w"> </span><span class="s2">&quot;Acme Corp Docs&quot;</span>
+
+<span class="c1"># Custom input and output</span>
+python<span class="w"> </span>build.py<span class="w"> </span>content<span class="w"> </span>-o<span class="w"> </span>public<span class="w"> </span>-t<span class="w"> </span><span class="s2">&quot;My Blog&quot;</span>
+</code></pre></div>
+
+<h2 id="folder-naming">Folder naming<a class="headerlink" href="#folder-naming" title="Permanent link">¶</a></h2>
+<p>Folder names become section headings in the sidebar. pydocs automatically converts
+hyphens and underscores to spaces and title-cases the result:</p>
+<table>
+<thead>
+<tr>
+<th>Folder name</th>
+<th>Sidebar heading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getting-started</code></td>
+<td>Getting Started</td>
+</tr>
+<tr>
+<td><code>api_reference</code></td>
+<td>Api Reference</td>
+</tr>
+<tr>
+<td><code>v2</code></td>
+<td>V2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ordering-pages">Ordering pages<a class="headerlink" href="#ordering-pages" title="Permanent link">¶</a></h3>
+<p>Prefix file and folder names with numbers to control sort order:</p>
+<div class="codehilite"><pre><span></span><code>docs/
+├── index.md
+├── 01-getting-started.md   → &quot;Getting Started&quot;
+├── 02-configuration.md     → &quot;Configuration&quot;
+└── 03-reference/
+    ├── index.md
+    └── api.md
+</code></pre></div>
+
+<p>The numeric prefix is stripped from the displayed title automatically.</p>
+<h2 id="front-matter">Front matter<a class="headerlink" href="#front-matter" title="Permanent link">¶</a></h2>
+<p>You can set a custom page title using YAML front matter:</p>
+<div class="codehilite"><pre><span></span><code>---
+<span class="gu">title: My Custom Page Title</span>
+<span class="gu">---</span>
+
+<span class="gh"># The heading here is ignored for the title</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Front matter position</p>
+<p>Front matter must appear at the very top of the file, before any other content.</p>
+</div>
+<h2 id="navigation-order">Navigation order<a class="headerlink" href="#navigation-order" title="Permanent link">¶</a></h2>
+<p>The sidebar is built from the file system:</p>
+<ol>
+<li><code>index.md</code> at the root is always first (Home)</li>
+<li>Other files and folders are sorted alphabetically (or by numeric prefix)</li>
+<li>Each sub-folder becomes a collapsible section</li>
+<li>A folder&rsquo;s <code>index.md</code> is the section&rsquo;s landing page link</li>
+</ol>
+<h2 id="search-index">Search index<a class="headerlink" href="#search-index" title="Permanent link">¶</a></h2>
+<p>pydocs writes a <code>search-index.json</code> to the site root containing the title, URL, and
+a text excerpt for every page. The search is fully client-side — no server or API needed.</p>
+    </article>
+
+    <!-- Prev / Next -->
+    
+    <nav class="page-nav" aria-label="Page navigation">
+      
+      <a href="index.html" class="page-nav-link prev">
+        <span class="page-nav-label">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+            <path d="M9 2L4 7l5 5"/>
+          </svg>
+          Previous
+        </span>
+        <span class="page-nav-title">Welcome to pydocs</span>
+      </a>
+      
+      
+      <a href="getting-started.html" class="page-nav-link next">
+        <span class="page-nav-label">
+          Next
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+            <path d="M5 2l5 5-5 5"/>
+          </svg>
+        </span>
+        <span class="page-nav-title">Getting Started</span>
+      </a>
+      
+    </nav>
+    
+
+    <footer class="footer">
+      Built with <strong>pydocs</strong>
+    </footer>
+  </main>
+
+  <!-- Right TOC -->
+  
+  <aside class="toc-sidebar" aria-label="Table of contents">
+    <p class="toc-heading">On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#configuration">Configuration</a><ul>
+<li><a href="#cli-reference">CLI reference</a><ul>
+<li><a href="#examples">Examples</a></li>
+</ul>
+</li>
+<li><a href="#folder-naming">Folder naming</a><ul>
+<li><a href="#ordering-pages">Ordering pages</a></li>
+</ul>
+</li>
+<li><a href="#front-matter">Front matter</a></li>
+<li><a href="#navigation-order">Navigation order</a></li>
+<li><a href="#search-index">Search index</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+  </aside>
+  
+
+</div><!-- .layout -->
+
+<script src="static/app.js"></script>
+</body>
+</html>
